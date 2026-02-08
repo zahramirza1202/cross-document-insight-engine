@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cross-Document Insight Engine</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <h1>Cross-Document Insight Engine</h1>
+
+  <p class="subtitle">
+    Identify violated assumptions between PRD, codebases, and meeting notes.
+  </p>
+
+  <form id="analysisForm">
+    <label>
+      Product Requirement Document (PDF)
+      <input type="file" name="prd" accept="application/pdf" required />
+    </label>
+
+    <label>
+      Meeting Notes (PDF)
+      <input type="file" name="notes" accept="application/pdf" required />
+    </label>
+
+    <label>
+      GitHub Repo URL
+      <input
+        type="text"
+        name="repoUrl"
+        placeholder="https://github.com/user/repo"
+        required
+      />
+    </label>
+
+    <button type="submit">Analyze Assumption Violations</button>
+  </form>
+
+  <div id="loading" class="hidden">
+    Analyzing documents using Gemini 3…
+  </div>
+
+  <pre id="output"></pre>
+
+  <!-- JS loaded LAST -->
+  <script src="/app.js"></script>
+</body>
+</html>
